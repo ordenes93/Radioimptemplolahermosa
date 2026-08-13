@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Radio Templo La Hermosa — En sintonía con el cielo. Escúchanos en vivo las 24 horas.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="faviconLink" href="logo.png">
+<link rel="apple-touch-icon" id="touchIconLink" href="logo.png">
+
+<!-- SEO / Open Graph: reemplaza TU-DOMINIO cuando publiques el sitio -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Radio Templo La Hermosa">
+<meta property="og:description" content="Escucha Radio Templo La Hermosa en vivo — En sintonía con el cielo.">
+<meta property="og:image" content="https://TU-DOMINIO.netlify.app/logo.png">
+<meta property="og:url" content="https://TU-DOMINIO.netlify.app/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Radio Templo La Hermosa">
+<meta name="twitter:description" content="Escucha Radio Templo La Hermosa en vivo — En sintonía con el cielo.">
+<meta name="twitter:image" content="https://TU-DOMINIO.netlify.app/logo.png">
+
+<title>Radio Templo La Hermosa</title>
+<style>
+  :root{
+    --gold:#d9b24c; --gold-light:#f4d36e; --bg:#0a0a0a; --surface:#161616;
+    --surface2:#1f1f1f; --text:#f2ede1; --text-dim:#b9b2a3; --green:#2ecc71; --red:#e0554f;
+    --border:#2a2a2a; --input-bg:#0f0f0f; --input-border:#3a3a3a;
+  }
+  [data-theme="light"]{
+    --bg:#f5f2ea; --surface:#ffffff; --surface2:#f3efe4; --text:#22201a; --text-dim:#615a48;
+    --border:#e4ddc9; --input-bg:#ffffff; --input-border:#d9d0b8;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);padding-bottom:78px;transition:background .2s,color .2s}
+  header{background:linear-gradient(135deg,#050505,#1c1c1c);color:#fff;padding:22px 18px;display:flex;gap:14px;align-items:center;border-bottom:3px solid var(--gold)}
+  header img{width:76px;height:76px;border-radius:16px;object-fit:contain;background:#000;border:2px solid var(--gold);flex:none}
+  header .htext{flex:1;min-width:0}
+  h1{font-size:21px;margin:0;color:var(--gold-light)} header p{margin:4px 0 0;color:#b9b2a3}
+  #themeToggle{width:auto;padding:8px 12px;margin:0;font-size:12px;border-radius:999px;background:#1f1f1f;color:var(--gold-light);border:1px solid #333;flex:none}
+  main{max-width:720px;margin:auto;padding:16px}
+  section,.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:18px;box-shadow:0 6px 22px #0004}
+  h2{margin-top:0;color:var(--gold-light);font-size:18px}
+  .live{display:inline-flex;align-items:center;gap:6px;background:#241c07;color:var(--gold-light);padding:7px 11px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid #3a2f10}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+  .dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+  audio{width:100%;margin:12px 0;accent-color:var(--gold)}
+  button,.link{display:block;width:100%;padding:14px;border:0;border-radius:13px;background:var(--gold);color:#141414;text-align:center;text-decoration:none;font-weight:750;font-size:16px;margin-top:10px;cursor:pointer}
+  .link{background:var(--surface2);color:var(--gold-light);border:1px solid var(--border)}
+  .secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+  .row{display:flex;gap:10px}.row>*{margin-top:10px}
+  .program-item,.news-item{display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);align-items:flex-start}
+  .program-item:last-child,.news-item:last-child{border:0}
+  .program-item b{color:var(--gold-light);min-width:56px}
+  .news-item h3{margin:0 0 4px;font-size:15px;color:var(--gold-light)}
+  .news-item p{margin:0;color:var(--text-dim);font-size:14px;white-space:pre-wrap}
+  .item-actions{display:flex;gap:6px;margin-left:auto}
+  .icon-btn{width:32px;height:32px;padding:0;border-radius:8px;font-size:14px;flex:none;margin:0}
+  .icon-btn.del{background:#3a1414;color:#ff8b84}
+  .icon-btn.edit{background:#2a2410;color:var(--gold-light)}
+  .empty{color:var(--text-dim);font-size:14px;font-style:italic}
+  form.edit-form{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:14px;margin-top:12px}
+  form.edit-form input,form.edit-form textarea{width:100%;padding:11px;border-radius:9px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);margin-bottom:8px;font-family:inherit;font-size:14px}
+  form.edit-form textarea{resize:vertical;min-height:60px}
+  .hidden{display:none!important}
+  footer{text-align:center;background:#050505;color:#fff;padding:26px 16px;border-top:3px solid var(--gold)}
+  footer img{width:72px;height:72px;border-radius:16px;object-fit:contain;background:#000} footer p{color:#b9b2a3;font-size:13px}
+  #status{color:var(--text-dim);font-size:14px}.playing{color:var(--green)!important;font-weight:700}
+  .admin-badge{display:none;background:#241c07;color:var(--gold-light);font-size:12px;padding:6px 10px;border-radius:999px;text-align:center;margin-bottom:10px;border:1px solid #3a2f10}
+  body.admin .admin-badge{display:block}
+  body.admin .admin-only{display:flex}
+  .admin-only{display:none}
+  .sync-note{font-size:12px;color:var(--text-dim);margin-top:8px}
+  .sync-note.ok{color:var(--green)}
+  .sync-note.off{color:#e0a94f}
+
+  #miniplayer{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(0deg,#050505,#151515);border-top:2px solid var(--gold);padding:10px 14px;display:flex;align-items:center;gap:12px;z-index:50}
+  #miniplayer img{width:40px;height:40px;border-radius:10px;object-fit:contain;background:#000;border:1px solid var(--gold)}
+  #miniplayer .info{flex:1;min-width:0}
+  #miniplayer .info b{display:block;color:var(--gold-light);font-size:13px}
+  #miniplayer .info span{display:block;color:#b9b2a3;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #miniplayer button{width:44px;height:44px;margin:0;border-radius:50%;flex:none;font-size:17px;padding:0}
+
+  .settings-grid label{display:block;font-size:12px;color:var(--text-dim);margin:10px 0 4px}
+  .settings-grid input[type=text],.settings-grid input[type=tel],.settings-grid input[type=url]{width:100%;padding:11px;border-radius:9px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-family:inherit;font-size:14px}
+  .logo-preview{display:flex;align-items:center;gap:12px;margin-top:6px}
+  .logo-preview img{width:56px;height:56px;border-radius:12px;object-fit:contain;background:#000;border:1px solid var(--border)}
+  body.admin #settingsSection.admin-only{display:block}
+</style>
+</head>
+<body>
+<header>
+  <img id="logoImg" src="logo.png" alt="Logo">
+  <div class="htext"><h1 id="siteTitle">Radio Templo La Hermosa</h1><p id="siteSubtitle">En sintonía con el cielo</p></div>
+  <button id="themeToggle">☀️ Claro</button>
+</header>
+
+<main>
+  <section>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span class="live" id="liveBadge"><span class="dot" id="liveDot"></span><span id="liveText">Verificando...</span></span>
+    </div>
+    <h2>Escucha la radio</h2>
+    <p id="status">Presiona reproducir para comenzar.</p>
+    <audio id="player" controls preload="none">
+      <source src="https://stream.zeno.fm/d7eb190hewzuv" type="audio/mpeg">
+    </audio>
+    <div class="row">
+      <button id="play" style="flex:1">▶ Escuchar radio</button>
+      <button id="shareBtn" class="secondary" style="flex:1">🔗 Compartir</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Programación</h2>
+    <div class="admin-badge">Modo administrador activo — puedes editar la programación</div>
+    <div id="programList"></div>
+    <button class="secondary admin-only" id="addProgramBtn">+ Agregar horario</button>
+    <form id="programForm" class="edit-form hidden">
+      <input type="text" id="pTime" placeholder="Hora (ej: 08:00)">
+      <input type="text" id="pTitle" placeholder="Nombre del programa">
+      <div class="row">
+        <button type="submit" style="flex:1">Guardar</button>
+        <button type="button" class="secondary" id="pCancel" style="flex:1">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Noticias y actividades</h2>
+    <div id="newsList"></div>
+    <button class="secondary admin-only" id="addNewsBtn">+ Agregar aviso</button>
+    <form id="newsForm" class="edit-form hidden">
+      <input type="text" id="nTitle" placeholder="Título">
+      <textarea id="nBody" placeholder="Detalle del aviso o actividad"></textarea>
+      <div class="row">
+        <button type="submit" style="flex:1">Guardar</button>
+        <button type="button" class="secondary" id="nCancel" style="flex:1">Cancelar</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    <h2>Petición de oración</h2>
+    <p style="color:var(--text-dim);font-size:13px;margin-top:0">Cuéntanos tu petición y la enviaremos directo por WhatsApp.</p>
+    <form id="prayerForm">
+      <input type="text" id="prayerName" placeholder="Tu nombre" required>
+      <textarea id="prayerMsg" placeholder="Escribe tu petición de oración" required style="width:100%;padding:11px;border-radius:9px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);margin-top:8px;min-height:80px;font-family:inherit;font-size:14px"></textarea>
+      <button type="submit">💬 Enviar por WhatsApp</button>
+    </form>
+  </section>
+
+  <section>
+    <h2>Conéctate</h2>
+    <a class="link" id="waLink" href="https://wa.me/56934836279" target="_blank" rel="noopener">💬 WhatsApp</a>
+    <a class="link" id="igLink" href="https://www.instagram.com/radioimptemplolahermosa/" target="_blank" rel="noopener">📸 Instagram</a>
+  </section>
+
+  <section class="admin-only" id="settingsSection">
+    <h2>Configuración general</h2>
+    <div class="settings-grid">
+      <label>Logo</label>
+      <div class="logo-preview"><img id="logoPreview" src="logo.png" alt=""><input type="file" id="logoInput" accept="image/*"></div>
+
+      <label>Título del sitio</label>
+      <input type="text" id="setTitle">
+      <label>Subtítulo</label>
+      <input type="text" id="setSubtitle">
+      <label>Texto del pie de página</label>
+      <input type="text" id="setFooter">
+      <label>URL del stream de audio</label>
+      <input type="url" id="setStream" placeholder="https://stream.zeno.fm/...">
+      <label>Número de WhatsApp (con código de país, ej: 56934836279)</label>
+      <input type="tel" id="setWhatsapp">
+      <label>Enlace de Instagram</label>
+      <input type="url" id="setInstagram">
+    </div>
+    <button id="saveSettings">Guardar configuración</button>
+    <button class="secondary" id="resetSettings">Restablecer valores originales</button>
+  </section>
+
+  <section>
+    <h2>Administración</h2>
+    <p id="syncNote" class="sync-note">Verificando conexión con la nube...</p>
+    <button class="secondary" id="adminToggle">🔒 Entrar en modo administrador</button>
+  </section>
+</main>
+
+<footer>
+  <img id="logoImgFooter" src="logo.png" alt="">
+  <p><strong id="footerTitle">Radio Templo La Hermosa</strong><br><span id="footerText">Llevando la esperanza de Cristo a cada hogar, en sintonía con el cielo.</span></p>
+</footer>
+
+<div id="miniplayer" class="hidden">
+  <img id="logoImgMini" src="logo.png" alt="">
+  <div class="info"><b id="miniTitle">Radio Templo La Hermosa</b><span id="miniStatus">Pausado</span></div>
+  <button id="miniPlay">▶</button>
+</div>
+
+<!-- Firebase (para que la programación, noticias y configuración se vean igual para todos los visitantes) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN DE FIREBASE
+   Reemplaza estos valores con los de tu proyecto de Firebase
+   (Firebase Console > Configuración del proyecto > Tus apps > SDK setup).
+   Mientras esto esté vacío, la app funciona igual pero guardando
+   los cambios solo en este navegador (como antes).
+   ========================================================= */
+const firebaseConfig = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  storageBucket: "",
+  messagingSenderId: "",
+  appId: ""
+};
+
+let firebaseReady = false, db = null, auth = null;
+try{
+  if(firebaseConfig.apiKey){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.firestore();
+    auth = firebase.auth();
+    firebaseReady = true;
+  }
+}catch(e){ console.error('Firebase no se pudo inicializar', e); firebaseReady = false; }
+
+const DOC_REF = () => db.collection('site').doc('public');
+
+const DEFAULT_STREAM_URL='https://stream.zeno.fm/d7eb190hewzuv';
+const SETTINGS_KEY='rth_settings', PROGRAM_KEY='rth_program', NEWS_KEY='rth_news', PIN_KEY='rth_admin_pin', THEME_KEY='rth_theme';
+
+const defaultSettings={
+  title:'Radio Templo La Hermosa',
+  subtitle:'En sintonía con el cielo',
+  footerText:'Llevando la esperanza de Cristo a cada hogar, en sintonía con el cielo.',
+  streamUrl:DEFAULT_STREAM_URL,
+  whatsapp:'56934836279',
+  instagram:'https://www.instagram.com/radioimptemplolahermosa/',
+  logo:null
+};
+const defaultProgram=[
+  {time:'08:00',title:'Alabanza y música cristiana'},
+  {time:'12:00',title:'Palabra de esperanza'},
+  {time:'18:00',title:'Una Hermosa Noche con Jesús'},
+  {time:'21:00',title:'Tiempo de oración'}
+];
+const defaultNews=[
+  {title:'Bienvenido',body:'En esta sección podrás publicar anuncios, cultos, reuniones y actividades especiales.'}
+];
+
+let state={ settings:{...defaultSettings}, program:[...defaultProgram], news:[...defaultNews] };
+
+function loadLocalState(){
+  try{ state.settings={...defaultSettings, ...(JSON.parse(localStorage.getItem(SETTINGS_KEY))||{})}; }catch(e){}
+  try{ const pr=JSON.parse(localStorage.getItem(PROGRAM_KEY)); if(pr) state.program=pr; }catch(e){}
+  try{ const nw=JSON.parse(localStorage.getItem(NEWS_KEY)); if(nw) state.news=nw; }catch(e){}
+}
+function cacheLocalState(){
+  localStorage.setItem(SETTINGS_KEY, JSON.stringify(state.settings));
+  localStorage.setItem(PROGRAM_KEY, JSON.stringify(state.program));
+  localStorage.setItem(NEWS_KEY, JSON.stringify(state.news));
+}
+loadLocalState();
+
+async function persistState(){
+  cacheLocalState();
+  const note=document.getElementById('syncNote');
+  if(firebaseReady && isAdmin()){
+    try{
+      await DOC_REF().set({settings:state.settings, program:state.program, news:state.news}, {merge:false});
+      note.textContent='✅ Cambios sincronizados: todos los visitantes los verán.';
+      note.className='sync-note ok';
+    }catch(e){
+      alert('No se pudo guardar en la nube: '+e.message);
+    }
+  }
+}
+
+/* ---------- Aplicar estado a la pantalla ---------- */
+function applySettingsToDOM(){
+  const st=state.settings;
+  document.getElementById('siteTitle').textContent=st.title;
+  document.getElementById('siteSubtitle').textContent=st.subtitle;
+  document.getElementById('footerTitle').textContent=st.title;
+  document.getElementById('footerText').textContent=st.footerText;
+  document.getElementById('miniTitle').textContent=st.title;
+  document.title=st.title;
+
+  const logoSrc=st.logo || 'logo.png';
+  ['logoImg','logoImgFooter','logoImgMini','logoPreview'].forEach(id=>{
+    const el=document.getElementById(id); if(el) el.src=logoSrc;
+  });
+  document.getElementById('faviconLink').href=logoSrc;
+  document.getElementById('touchIconLink').href=logoSrc;
+
+  document.getElementById('waLink').href='https://wa.me/'+st.whatsapp.replace(/\D/g,'');
+  document.getElementById('igLink').href=st.instagram;
+
+  const source=p.querySelector('source');
+  if(source.getAttribute('src')!==st.streamUrl){ source.setAttribute('src',st.streamUrl); p.load(); }
+
+  updateMediaSession();
+}
+function fillSettingsForm(){
+  const st=state.settings;
+  document.getElementById('setTitle').value=st.title;
+  document.getElementById('setSubtitle').value=st.subtitle;
+  document.getElementById('setFooter').value=st.footerText;
+  document.getElementById('setStream').value=st.streamUrl;
+  document.getElementById('setWhatsapp').value=st.whatsapp;
+  document.getElementById('setInstagram').value=st.instagram;
+}
+
+let pendingLogoDataUrl=null;
+document.getElementById('logoInput').onchange=(e)=>{
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=()=>{ pendingLogoDataUrl=reader.result; document.getElementById('logoPreview').src=pendingLogoDataUrl; };
+  reader.readAsDataURL(file);
+};
+document.getElementById('saveSettings').onclick=async()=>{
+  state.settings.title=document.getElementById('setTitle').value.trim()||defaultSettings.title;
+  state.settings.subtitle=document.getElementById('setSubtitle').value.trim();
+  state.settings.footerText=document.getElementById('setFooter').value.trim();
+  state.settings.streamUrl=document.getElementById('setStream').value.trim()||defaultSettings.streamUrl;
+  state.settings.whatsapp=document.getElementById('setWhatsapp').value.trim();
+  state.settings.instagram=document.getElementById('setInstagram').value.trim();
+  if(pendingLogoDataUrl){ state.settings.logo=pendingLogoDataUrl; pendingLogoDataUrl=null; }
+  applySettingsToDOM();
+  await persistState();
+  alert('Configuración guardada.');
+};
+document.getElementById('resetSettings').onclick=async()=>{
+  if(!confirm('¿Restablecer todos los valores originales (título, logo, enlaces, stream)?')) return;
+  state.settings={...defaultSettings};
+  applySettingsToDOM(); fillSettingsForm();
+  await persistState();
+};
+
+/* ---------- Reproductor + Media Session (control en pantalla de bloqueo) ---------- */
+const p=document.getElementById('player'), b=document.getElementById('play'), s=document.getElementById('status');
+const mini=document.getElementById('miniplayer'), miniBtn=document.getElementById('miniPlay'), miniStatus=document.getElementById('miniStatus');
+
+function updateMediaSession(){
+  if(!('mediaSession' in navigator)) return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({
+      title:state.settings.title,
+      artist:state.settings.subtitle,
+      artwork:[{src:state.settings.logo||'logo.png', sizes:'512x512', type:'image/png'}]
+    });
+    navigator.mediaSession.setActionHandler('play',()=>p.play());
+    navigator.mediaSession.setActionHandler('pause',()=>p.pause());
+  }catch(e){}
+}
+
+function togglePlay(){ p.paused ? p.play().catch(()=>s.textContent='Toca el control de audio para iniciar la radio.') : p.pause(); }
+b.onclick=togglePlay; miniBtn.onclick=togglePlay;
+
+p.onplaying=()=>{
+  s.textContent='Reproduciendo transmisión en vivo'; s.className='playing';
+  b.textContent='⏸ Pausar radio'; miniBtn.textContent='⏸'; miniStatus.textContent='Reproduciendo en vivo';
+  mini.classList.remove('hidden');
+  if('mediaSession' in navigator) navigator.mediaSession.playbackState='playing';
+};
+p.onpause=()=>{
+  s.textContent='Transmisión pausada'; s.className='';
+  b.textContent='▶ Escuchar radio'; miniBtn.textContent='▶'; miniStatus.textContent='Pausado';
+  if('mediaSession' in navigator) navigator.mediaSession.playbackState='paused';
+};
+p.onerror=()=>{ s.textContent='No se pudo reproducir la señal. Revisa tu conexión.'; s.className=''; };
+
+/* ---------- Indicador EN VIVO ---------- */
+const liveDot=document.getElementById('liveDot'), liveText=document.getElementById('liveText');
+async function checkLive(){
+  try{
+    await fetch(state.settings.streamUrl,{mode:'no-cors',cache:'no-store'});
+    liveDot.classList.add('on'); liveText.textContent='EN VIVO';
+  }catch(e){
+    liveDot.classList.remove('on'); liveText.textContent='Sin señal';
+  }
+}
+checkLive(); setInterval(checkLive,45000);
+
+/* ---------- Compartir ---------- */
+document.getElementById('shareBtn').onclick=async()=>{
+  const st=state.settings;
+  const data={title:st.title,text:'Escucha '+st.title+' — '+st.subtitle,url:location.href};
+  if(navigator.share){ try{ await navigator.share(data); }catch(e){} }
+  else{ try{ await navigator.clipboard.writeText(location.href); alert('Enlace copiado al portapapeles'); }catch(e){ alert(location.href); } }
+};
+
+/* ---------- Petición de oración por WhatsApp ---------- */
+document.getElementById('prayerForm').onsubmit=(e)=>{
+  e.preventDefault();
+  const name=document.getElementById('prayerName').value.trim();
+  const msg=document.getElementById('prayerMsg').value.trim();
+  if(!name||!msg) return;
+  const text=encodeURIComponent(`Petición de oración\nNombre: ${name}\nMensaje: ${msg}`);
+  const num=state.settings.whatsapp.replace(/\D/g,'');
+  window.open(`https://wa.me/${num}?text=${text}`,'_blank');
+  e.target.reset();
+};
+
+/* ---------- Modo claro / oscuro ---------- */
+const themeBtn=document.getElementById('themeToggle');
+function applyTheme(theme){
+  document.documentElement.setAttribute('data-theme', theme==='light' ? 'light' : '');
+  localStorage.setItem(THEME_KEY, theme);
+  themeBtn.textContent = theme==='light' ? '🌙 Oscuro' : '☀️ Claro';
+}
+applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
+themeBtn.onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='light' ? 'dark' : 'light');
+
+/* ---------- Modo administrador ---------- */
+function isAdmin(){
+  return firebaseReady ? !!(auth && auth.currentUser) : sessionStorage.getItem('rth_admin')==='1';
+}
+function updateAdminUI(on){
+  document.body.classList.toggle('admin', on);
+  document.getElementById('adminToggle').textContent = on ? '🔓 Salir del modo administrador' : '🔒 Entrar en modo administrador';
+  if(on) fillSettingsForm();
+}
+
+document.getElementById('adminToggle').onclick=async()=>{
+  if(firebaseReady){
+    if(auth.currentUser){ await auth.signOut(); return; }
+    const email=prompt('Correo de administrador (creado en Firebase Authentication):');
+    if(!email) return;
+    const password=prompt('Contraseña:');
+    if(!password) return;
+    try{ await auth.signInWithEmailAndPassword(email,password); }
+    catch(e){ alert('No se pudo iniciar sesión: '+e.message); }
+    return;
+  }
+  /* Modo sin Firebase configurado: PIN local (solo en este dispositivo) */
+  if(isAdmin()){ sessionStorage.setItem('rth_admin','0'); updateAdminUI(false); renderAll(); return; }
+  let savedPin=localStorage.getItem(PIN_KEY);
+  if(!savedPin){
+    const newPin=prompt('Crea un PIN para proteger la edición (recuérdalo, lo necesitarás siempre):');
+    if(!newPin) return;
+    localStorage.setItem(PIN_KEY,newPin); savedPin=newPin;
+  }
+  const entered=prompt('Ingresa el PIN de administrador:');
+  if(entered===savedPin){ sessionStorage.setItem('rth_admin','1'); updateAdminUI(true); renderAll(); }
+  else if(entered!==null){ alert('PIN incorrecto.'); }
+};
+
+if(firebaseReady){
+  auth.onAuthStateChanged(user=>{ updateAdminUI(!!user); });
+}else{
+  updateAdminUI(isAdmin());
+}
+
+/* ---------- Programación ---------- */
+const programList=document.getElementById('programList');
+const programForm=document.getElementById('programForm');
+const pTime=document.getElementById('pTime'), pTitle=document.getElementById('pTitle');
+let editingProgramIndex=null;
+
+function renderProgram(){
+  programList.innerHTML='';
+  if(state.program.length===0){ programList.innerHTML='<p class="empty">No hay horarios cargados.</p>'; }
+  state.program.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='program-item';
+    div.innerHTML=`<b>${escapeHtml(item.time)}</b><span>${escapeHtml(item.title)}</span>
+      <div class="item-actions admin-only">
+        <button class="icon-btn edit" data-i="${i}" title="Editar">✎</button>
+        <button class="icon-btn del" data-i="${i}" title="Eliminar">✕</button>
+      </div>`;
+    programList.appendChild(div);
+  });
+  programList.querySelectorAll('.edit').forEach(btn=>btn.onclick=()=>openProgramForm(+btn.dataset.i));
+  programList.querySelectorAll('.del').forEach(btn=>btn.onclick=async()=>{
+    state.program.splice(+btn.dataset.i,1); renderProgram(); await persistState();
+  });
+}
+function openProgramForm(index){
+  editingProgramIndex=index;
+  if(index!=null && state.program[index]){ pTime.value=state.program[index].time; pTitle.value=state.program[index].title; }
+  else { pTime.value=''; pTitle.value=''; }
+  programForm.classList.remove('hidden');
+}
+document.getElementById('addProgramBtn').onclick=()=>openProgramForm(null);
+document.getElementById('pCancel').onclick=()=>{ programForm.classList.add('hidden'); editingProgramIndex=null; };
+programForm.onsubmit=async(e)=>{
+  e.preventDefault();
+  if(!pTime.value.trim()||!pTitle.value.trim()) return;
+  const entry={time:pTime.value.trim(), title:pTitle.value.trim()};
+  if(editingProgramIndex!=null) state.program[editingProgramIndex]=entry; else state.program.push(entry);
+  programForm.classList.add('hidden'); editingProgramIndex=null; renderProgram();
+  await persistState();
+};
+
+/* ---------- Noticias ---------- */
+const newsList=document.getElementById('newsList');
+const newsForm=document.getElementById('newsForm');
+const nTitle=document.getElementById('nTitle'), nBody=document.getElementById('nBody');
+let editingNewsIndex=null;
+
+function renderNews(){
+  newsList.innerHTML='';
+  if(state.news.length===0){ newsList.innerHTML='<p class="empty">No hay avisos publicados.</p>'; }
+  state.news.forEach((item,i)=>{
+    const div=document.createElement('div');
+    div.className='news-item';
+    div.innerHTML=`<div style="flex:1"><h3>${escapeHtml(item.title)}</h3><p>${escapeHtml(item.body)}</p></div>
+      <div class="item-actions admin-only">
+        <button class="icon-btn edit" data-i="${i}" title="Editar">✎</button>
+        <button class="icon-btn del" data-i="${i}" title="Eliminar">✕</button>
+      </div>`;
+    newsList.appendChild(div);
+  });
+  newsList.querySelectorAll('.edit').forEach(btn=>btn.onclick=()=>openNewsForm(+btn.dataset.i));
+  newsList.querySelectorAll('.del').forEach(btn=>btn.onclick=async()=>{
+    state.news.splice(+btn.dataset.i,1); renderNews(); await persistState();
+  });
+}
+function openNewsForm(index){
+  editingNewsIndex=index;
+  if(index!=null && state.news[index]){ nTitle.value=state.news[index].title; nBody.value=state.news[index].body; }
+  else { nTitle.value=''; nBody.value=''; }
+  newsForm.classList.remove('hidden');
+}
+document.getElementById('addNewsBtn').onclick=()=>openNewsForm(null);
+document.getElementById('nCancel').onclick=()=>{ newsForm.classList.add('hidden'); editingNewsIndex=null; };
+newsForm.onsubmit=async(e)=>{
+  e.preventDefault();
+  if(!nTitle.value.trim()) return;
+  const entry={title:nTitle.value.trim(), body:nBody.value.trim()};
+  if(editingNewsIndex!=null) state.news[editingNewsIndex]=entry; else state.news.push(entry);
+  newsForm.classList.add('hidden'); editingNewsIndex=null; renderNews();
+  await persistState();
+};
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function renderAll(){ renderProgram(); renderNews(); }
+
+/* ---------- Sincronización con Firebase (todos los visitantes ven lo mismo) ---------- */
+const syncNote=document.getElementById('syncNote');
+if(firebaseReady){
+  syncNote.textContent='Conectando con la nube...';
+  DOC_REF().onSnapshot(snap=>{
+    if(snap.exists){
+      const data=snap.data();
+      if(data.settings) state.settings={...defaultSettings, ...data.settings};
+      if(data.program) state.program=data.program;
+      if(data.news) state.news=data.news;
+    }
+    cacheLocalState();
+    applySettingsToDOM(); renderAll();
+    syncNote.textContent='✅ Conectado: todos los visitantes ven el mismo contenido.';
+    syncNote.className='sync-note ok';
+  }, err=>{
+    console.error(err);
+    syncNote.textContent='⚠️ No se pudo conectar con la nube, mostrando la última versión guardada en este dispositivo.';
+    syncNote.className='sync-note off';
+  });
+}else{
+  syncNote.textContent='⚠️ Firebase no está configurado todavía: los cambios solo se guardan en este dispositivo.';
+  syncNote.className='sync-note off';
+}
+
+applySettingsToDOM();
+renderAll();
+
+if('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script>
+</body>
+</html>
